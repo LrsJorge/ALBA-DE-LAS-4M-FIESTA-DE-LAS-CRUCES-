@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiesta del Alba 2026 · Santísimas Cruces de Chancayllo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- BEACH SCENE -->
+<div class="beach-scene">
+  <div class="stars-layer" id="stars"></div>
+  <div class="moon"></div>
+  <div class="moon-ref"></div>
+  <div class="waves-wrap">
+    <div class="wv wv1">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,55 C120,90 240,20 360,55 C480,90 600,20 720,55 C840,90 960,20 1080,55 C1140,72 1170,64 1200,55 L1200,120 L0,120 Z" fill="rgba(30,100,160,0.65)"/>
+      </svg>
+    </div>
+    <div class="wv wv2">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,35 C180,80 360,10 540,45 C720,80 900,10 1080,35 L1200,45 L1200,120 L0,120 Z" fill="rgba(20,80,140,0.5)"/>
+      </svg>
+    </div>
+    <div class="wv wv3">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,65 C90,30 270,100 450,65 C630,30 810,100 990,65 C1080,47 1140,72 1200,65 L1200,120 L0,120 Z" fill="rgba(14,48,87,0.45)"/>
+      </svg>
+    </div>
+  </div>
+  <div class="sand-layer"></div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lb" onclick="closeLb(event)">
+  <button class="lb-close" onclick="closeLb()">✕</button>
+  <img id="lb-img" src="" alt="">
+  <div class="lightbox-cap">
+    <strong id="lb-title"></strong>
+    <span id="lb-desc"></span>
+  </div>
+</div>
+
+<!-- FIREWORK STAGE -->
+<div class="fw-stage" id="fws"></div>
+
+<!-- PAGE -->
+<div class="page">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-eyebrow">Programa Oficial · Víspera y Tradicional</div>
+    <span class="hero-cross">✝</span>
+    <h1>Fiesta del Alba</h1>
+    <div class="hero-year">Santísimas Cruces de Chancayllo · 2026</div>
+    <div class="hero-divider">✦</div>
+    <div class="donor-card">
+      <div class="donor-label">Organiza con fe y tradición</div>
+      <div class="donor-name">Sr. Juan Carlos La Rosa Andrade</div>
+      <div class="donor-family">Gran Familia La Rosa</div>
+      <div class="donor-desc">En compañía de sus familiares, amistades y devotos colaboradores, hace posible esta festividad con fe, tradición y alegría.</div>
+    </div>
+  </header>
+
+  <!-- CANDLES -->
+  <div class="candles" id="candles"></div>
+  <div class="candles-label">✝ Una vela por cada una de las 13 Santísimas Cruces ✝</div>
+
+  <!-- COUNTDOWN -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-icon">⏳</span>
+      <span class="section-title">Cuenta regresiva al Alba</span>
+    </div>
+    <div class="section-body">
+      <div class="live-clock" id="clock">--:--:--</div>
+      <div class="countdown-wrap">
+        <div class="cd-unit"><span class="cd-num" id="cd-d">--</span><div class="cd-lbl">Días</div></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-h">--</span><div class="cd-lbl">Horas</div></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-m">--</span><div class="cd-lbl">Min</div></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-s">--</span><div class="cd-lbl">Seg</div></div>
+      </div>
+      <div class="cd-event">Viernes 19 de Junio 2026 — 10:00 PM · Chancayllo, Chancay</div>
+      <button class="fw-btn" onclick="launchFireworks()">🎆 ¡Anticipar el festejo con fuegos artificiales!</button>
+    </div>
+  </div>
+
+  <!-- PROGRAMA -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-icon">⏰</span>
+      <span class="section-title">Programa Oficial del Alba 2026</span>
+    </div>
+    <div class="section-body">
+      <div class="schedule" id="schedule"></div>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-icon">📷</span>
+      <span class="section-title">Galería · Chancayllo</span>
+    </div>
+    <div class="section-body">
+      <div class="gal-grid" id="gallery"></div>
+    </div>
+  </div>
+
+  <!-- RECOGNITION -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-icon">✝</span>
+      <span class="section-title">Reconocimiento Especial</span>
+    </div>
+    <div class="section-body">
+      <div class="recognition-inner">
+        <div class="crosses-row" id="crosses-row"></div>
+        <p>El <strong>Sr. Juan Carlos La Rosa Andrade</strong> y la <strong>Gran Familia La Rosa</strong> expresan su más profundo agradecimiento a cada uno de los familiares, amigos y devotos que, con sus valiosos aportes y donaciones voluntarias, han hecho posible la realización exitosa de este <strong>Tradicional Alba 2026</strong>.</p>
+        <div class="blessing">✝ ¡Que las 13 Santísimas Cruces de Chancayllo colmen de bendiciones sus hogares! ✝</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;color:rgba(232,184,75,.3);font-size:.7rem;letter-spacing:2px;padding-bottom:20px;">
+    CHANCAYLLO · CHANCAY · HUARAL · LIMA · 2026
+  </div>
+
+</div>
+<script src="images_data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
